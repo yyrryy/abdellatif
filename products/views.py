@@ -3721,8 +3721,8 @@ def journalvente(request):
     print('>>>>>', totaltotal, total2)
     totalqty=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum('qty'))['qty__sum'] or 0
     # get total of product buyprice * qty for all items in the year
-    totalbuyprice=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum(F('product__buyprice') * F('qty')))['product__buyprice__sum'] or 0
-    totalprvente=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum(F('product__sellprice') * F('qty')))['product__sellprice__sum'] or 0
+    totalbuyprice=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__buyprice') * F('qty')))['total'] or 0
+    totalprvente=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__sellprice') * F('qty')))['total'] or 0
     totalmarge=round(totalprvente - totalbuyprice, 2)
     
     ctx={
@@ -9228,8 +9228,8 @@ def filterjvdate(request):
     if bons:
         ctx['total']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('total')).get('total__sum'), 2)
         ctx['qty']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('qty')).get('qty__sum'), 2)
-        ctx['totalbuyprice']=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum(F('product__buyprice') * F('qty')))['product__buyprice__sum'] or 0
-        ctx['totalprvente']=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum(F('product__sellprice') * F('qty')))['product__sellprice__sum'] or 0
+        ctx['totalbuyprice']=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__buyprice') * F('qty')))['total'] or 0
+        ctx['totalprvente']=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__sellprice') * F('qty')))['total'] or 0
         ctx['totalmarge']=round(totalprvente - totalbuyprice, 2)
     return JsonResponse(ctx)
 
