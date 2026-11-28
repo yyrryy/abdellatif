@@ -86,7 +86,7 @@
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td class="bg-success totalmargejv"></td>
+                    <td class="bg-success totalmargejv">{{totalmarge|intspace}}</td>
                 </tr>
             </thead>
         </table>
@@ -106,7 +106,8 @@
             $('.journalvtable tbody').html(data.trs)
             $('.totaltotaljv').text(data.total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ' '))
             $('.totalqtyjv').text(data.totalqty)
-            calculatetotals()
+            $('.totalmargejv').text(data.totalmarge)
+            // calculatetotals()
         })
     }
     function calculatetotals(){
@@ -136,8 +137,8 @@
         })
         $('.totalmargejv').text(totalmarge.toFixed(2))
     }
-
-    calculatetotals()
+    // this used to calculate the totals of qty, total and marge after loading more records, but now it's done in the backend and sent to the frontend as totalqty, totaltotal and totalmarge, so this function is not needed anymore, but I will keep it here in case I need it in the future.
+    // calculatetotals()
     function loadMoreRecordsjv (year, startdate, enddate, term)  {
         loadingjournalvente = true;
         $.get(`/products/loadjournalvente/?page=${currentPagejournalvente}&year=${year}&startdate=${startdate}&enddate=${enddate}&term=${term}`, (data)=>{
@@ -145,7 +146,7 @@
         const tbody = $('.journalvtable tbody');
         tbody.append(data.trs);
 
-        calculatetotals()
+        // calculatetotals()
         console.log('products loaded')
         loadingjournalvente = false;
 
@@ -206,7 +207,7 @@
             currentPagejournalvente=1
             loadingjournalvente=false
             $('.journalvtableholder').on('scroll', handleScrolljv)
-            calculatetotals()
+            // calculatetotals()
         })
         // // Get the values from all filter input fields
         // var filterValue = $(this).val().toLowerCase();

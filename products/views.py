@@ -3719,10 +3719,17 @@ def journalvente(request):
     totaltotal=round(bons.aggregate(Sum('total'))['total__sum'] or 0, 2)
     total2=round(Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum('total'))['total__sum'] or 0, 2)
     print('>>>>>', totaltotal, total2)
+    totalqty=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum('qty'))['qty__sum'] or 0
+    # get total of product buyprice * qty for all items in the year
+    totalbuyprice=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum(F('product__buyprice') * F('qty')))['product__buyprice__sum'] or 0
+    totalprvente=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum(F('product__sellprice') * F('qty')))['product__sellprice__sum'] or 0
+    totalmarge=round(totalprvente - totalbuyprice, 2)
+    
     ctx={
         'title':'Journal vente',
         'items':items,
-        'totalqty':Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum('qty'))['qty__sum'] or 0,
+        'totalqty':totalqty,
+        'totalmarge':totalmarge,
         'totaltotal':round(Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum('total'))['total__sum'] or 0, 2),
         'today':timezone.now().date()
     }
@@ -5930,21 +5937,7 @@ def searchproductsforstock(request):
     # Remove non-alphanumeric characters and convert to lowercase
 
     if not '+' in term:
-        products=Produit.objects.filter(ref__istartswith=term)
 
-        q_objects = Q()
-        q_objects &= (
-            Q(ref__icontains=term) |
-            Q(name__icontains=term) |
-            Q(mark__name__icontains=term) |
-            Q(category__name__icontains=term) |
-            Q(equivalent__icontains=term) |
-            Q(refeq1__icontains=term) |
-            Q(refeq2__icontains=term) |
-            Q(refeq3__icontains=term) |
-            Q(refeq4__icontains=term)|
-            Q(diametre__icontains=term)
-        )
         # check if term in product.ref or product.name
         products=Produit.objects.filter(ref__istartswith=term)
 
@@ -5962,7 +5955,7 @@ def searchproductsforstock(request):
             Q(diametre__icontains=term)
         )
             # adding other products that have equivalent
-        products=products | Produit.objects.filter(q_objects)
+        products=Produit.objects.filter(q_objects)
     else:
         # Split the cleaned term into individual words separated by '*'
         search_terms = term.split('+')
@@ -9235,6 +9228,9 @@ def filterjvdate(request):
     if bons:
         ctx['total']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('total')).get('total__sum'), 2)
         ctx['qty']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('qty')).get('qty__sum'), 2)
+        ctx['totalbuyprice']=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum(F('product__buyprice') * F('qty')))['product__buyprice__sum'] or 0
+        ctx['totalprvente']=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(Sum(F('product__sellprice') * F('qty')))['product__sellprice__sum'] or 0
+        ctx['totalmarge']=round(totalprvente - totalbuyprice, 2)
     return JsonResponse(ctx)
 
 def filterjvfcdate(request):
