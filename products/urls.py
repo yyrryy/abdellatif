@@ -331,7 +331,7 @@ urlpatterns = [
     path('printrepturne', views.printrepturne, name='printrepturne'),
     path('allowmultiplepc', views.allowmultiplepc, name='allowmultiplepc'),
     path('alertstock', views.alertstock, name='alertstock'),
-    #path('saveconfiguration', views.saveconfiguration, name='saveconfiguration'),
+    path('annulerarrivage', views.annulerarrivage, name='annulerarrivage'),
     #path('saveconfiguration', views.saveconfiguration, name='saveconfiguration'),
     # check views used to be only for check views but now, it's the 2nd views file
     path('makethisprint', checkviews.makethisprint, name='makethisprint'),

@@ -5855,7 +5855,7 @@ def updatepromotion(request):
 
 
 def searchproductsforstock(request):
-    term=request.GET.get('term')
+    term=request.GET.get('term').lower()
     facture=request.GET.get('facture')=='1'
     print('>> facture',term, request.GET.get('facture') )
     if(term==''):
@@ -5926,7 +5926,6 @@ def searchproductsforstock(request):
             'stocktotal':Produit.objects.all().aggregate(Sum('stocktotal'))['stocktotal__sum']or 0,
             'stockfacture':Produit.objects.all().aggregate(Sum('stockfacture'))['stockfacture__sum']or 0,
         })
-    term = request.GET.get('term').lower()
 
     # Remove non-alphanumeric characters and convert to lowercase
 
@@ -6354,69 +6353,70 @@ def loadstock(request):
                 'has_more': len(products) == per_page
             })
         products = Produit.objects.all()[start:end]
-        trs=''
-        for i in products:
-            trs+=f'''
-            <tr ondblclick="createtab('addpdct{i.id}', 'Produit {i.ref}', '/products/viewoneproduct/{i.id}')"
-                style="background:{'#f3d6d694;' if not i.isactive else '' }"
-                    data-product-id="{ i.id }" class="product-row">
-                    <td style="padding: 5px; font-weight: bold;" class="pe-2">
-                        {i.ref.upper()}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;">
-                        {i.name}
-                    </td>
+        # trs=''
+        # for i in products:
+        #     trs+=f'''
+        #     <tr ondblclick="createtab('addpdct{i.id}', 'Produit {i.ref}', '/products/viewoneproduct/{i.id}')"
+        #         style="background:{'#f3d6d694;' if not i.isactive else '' }"
+        #             data-product-id="{ i.id }" class="product-row">
+        #             <td style="padding: 5px; font-weight: bold;" class="pe-2">
+        #                 {i.ref.upper()}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;">
+        #                 {i.name}
+        #             </td>
 
-                    <td style="padding: 5px; font-weight: bold;" class="text-center prachat">
-                        {i.buyprice if i.buyprice else 0}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold; font-size: 14px; color: var(--orange);" class="text-center">
-                        {i.sellprice}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-center">
-                        {i.remise}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-center">
-                        {i.prixnet}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-center text-danger stock">
-                        {i.stocktotal}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-center stockfacture" style="color: blue;">
-                        <span class="stockfacture invisible">{i.stockfacture}</span>
-                    </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-center prachat">
+        #                 {i.buyprice if i.buyprice else 0}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold; font-size: 14px; color: var(--orange);" class="text-center">
+        #                 {i.sellprice}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-center">
+        #                 {i.remise}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-center">
+        #                 {i.prixnet}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-center text-danger stock">
+        #                 {i.stocktotal}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-center stockfacture" style="color: blue;">
+        #                 <span class="stockfacture invisible">{i.stockfacture}</span>
+        #             </td>
 
-                    <td style="padding: 5px; font-weight: bold;">
-                        {i.diametre}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-success">
-                        {i.block}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;">
-                        {i.coderef}
-                    </td>
+        #             <td style="padding: 5px; font-weight: bold;">
+        #                 {i.diametre}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-success">
+        #                 {i.block}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;">
+        #                 {i.coderef}
+        #             </td>
 
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[0] if i.getequivalent() else ''}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[1] if i.getequivalent() else ''}
+        #           <td style="padding: 5px; font-weight: bold;">
+        #               {i.getequivalent()[0] if i.getequivalent() else ''}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;">
+        #               {i.getequivalent()[1] if i.getequivalent() else ''}
 
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[2] if i.getequivalent() else ''}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;">
+        #               {i.getequivalent()[2] if i.getequivalent() else ''}
 
-                  </td>
+        #           </td>
 
-                    <td style="padding: 5px; font-weight: bold;">
-                        {i.mark}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;"  class="text-danger">
-                        {i.code}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-danger"><span class="percentage invisible"> {round(i.getpercentage(), 2)}</span></td>
-                </tr>
-            '''
+        #             <td style="padding: 5px; font-weight: bold;">
+        #                 {i.mark}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;"  class="text-danger">
+        #                 {i.code}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-danger"><span class="percentage invisible"> {round(i.getpercentage(), 2)}</span></td>
+        #         </tr>
+        #     '''
+        
         return JsonResponse({
             'trs':render(request, 'product_search.html', {'products':products, 'facture':facture, 'loadmore':True}).content.decode('utf-8'),
             'has_more': len(products) == per_page
@@ -6432,67 +6432,68 @@ def loadstock(request):
         for term in search_terms:
             q_objects &= (Q(ref__iregex=term) | Q(name__iregex=term) | Q(category__name__iregex=term) |  Q(mark__name__iregex=term))
         products=Produit.objects.filter(q_objects)[start:end]
-        trs=''
-        for i in products:
-            trs+=f'''
-            <tr ondblclick="createtab('addpdct{i.id}', 'Produit {i.ref}', '/products/viewoneproduct/{i.id}')"
-                style="background:{'#f3d6d694;' if not i.isactive else '' }"
-                    data-product-id="{ i.id }" class="product-row ">
-                    <td style="padding: 5px; font-weight: bold;" >
-                        {i.ref.upper()}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;">
-                        {i.name}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-center prachat">
-                        {i.buyprice if i.buyprice else 0}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold; font-size: 14px; color: var(--orange);" class="text-center">
-                        {i.sellprice}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-center">
-                        {i.remise}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-center">
-                        {i.prixnet}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-center text-danger stock">
-                        {i.stocktotal}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-center stockfacture" style="color: blue;">
-                        <span class="stockfacture invisible">{i.stockfacture}</span>
-                    </td>
+        # trs=''
+        # for i in products:
+        #     trs+=f'''
+        #     <tr ondblclick="createtab('addpdct{i.id}', 'Produit {i.ref}', '/products/viewoneproduct/{i.id}')"
+        #         style="background:{'#f3d6d694;' if not i.isactive else '' }"
+        #             data-product-id="{ i.id }" class="product-row ">
+        #             <td style="padding: 5px; font-weight: bold;" >
+        #                 {i.ref.upper()}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;">
+        #                 {i.name}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-center prachat">
+        #                 {i.buyprice if i.buyprice else 0}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold; font-size: 14px; color: var(--orange);" class="text-center">
+        #                 {i.sellprice}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-center">
+        #                 {i.remise}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-center">
+        #                 {i.prixnet}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-center text-danger stock">
+        #                 {i.stocktotal}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-center stockfacture" style="color: blue;">
+        #                 <span class="stockfacture invisible">{i.stockfacture}</span>
+        #             </td>
 
-                    <td style="padding: 5px; font-weight: bold;">
-                        {i.diametre}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-success">
-                        {i.block}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;">
-                        {i.coderef}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[0] if i.getequivalent() else ''}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[1] if i.getequivalent() else ''}
+        #             <td style="padding: 5px; font-weight: bold;">
+        #                 {i.diametre}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-success">
+        #                 {i.block}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;">
+        #                 {i.coderef}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;">
+        #               {i.getequivalent()[0] if i.getequivalent() else ''}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;">
+        #               {i.getequivalent()[1] if i.getequivalent() else ''}
 
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[2] if i.getequivalent() else ''}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;">
+        #               {i.getequivalent()[2] if i.getequivalent() else ''}
 
-                  </td>
+        #           </td>
 
-                    <td style="padding: 5px; font-weight: bold;">
-                        {i.mark}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;"  class="text-danger">
-                        {i.code}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-danger"><span class="percentage invisible"> {round(i.getpercentage(), 2)}</span></td>
-                </tr>
-            '''
+        #             <td style="padding: 5px; font-weight: bold;">
+        #                 {i.mark}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;"  class="text-danger">
+        #                 {i.code}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-danger"><span class="percentage invisible"> {round(i.getpercentage(), 2)}</span></td>
+        #         </tr>
+        #     '''
+        
         return JsonResponse({
             'trs':render(request, 'product_search.html', {'products':products, 'facture':facture, 'loadmore':True}).content.decode('utf-8'),
             'has_more': len(products) == per_page
@@ -12106,3 +12107,22 @@ def alertstock(request):
     )
     return render(request, 'alertstock.html', {'title':'Alert Stock', 'categories':targets,
     'suppliers':Supplier.objects.all()})
+
+def annulerarrivage(request):
+    serverip= Setting.objects.only('serverip').first()
+    serverip=serverip.serverip if serverip else None
+    if serverip:
+        res=req.get(f'http://{serverip}/products/annulerarrivage/')
+        if res.success:
+            Produit.objects.filter(isnew=True).update(isnew=False)
+            return JsonResponse({
+                'success':True
+            })
+        return JsonResponse({
+            'success':False,
+            'message':'Server not reachable'
+        })
+    Produit.objects.filter(isnew=True).update(isnew=False)
+    return JsonResponse({
+        'success':True
+    })

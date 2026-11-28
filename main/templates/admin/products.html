@@ -45,6 +45,7 @@
   <div class="d-flex justify-content-between">
 
     <button class="btn p-0 bi bi-arrow-left" onclick="(expendproducts())"></button>
+    <button class="btn p-0" onclick="(annulerarrivage())">Anuller arrivage</button>
     <input style="width:25em;height: 1.7em;" type="text" name="" id="" placeholder="Recherche" class="searchinputlistproducts rounded">
 
 
@@ -226,6 +227,17 @@
     </div>
 </div>
 <script>
+  function annulerarrivage(){
+    alertify.confirm('Annuler arrivage ?', ()=>{
+      $.get('/products/annulerarrivage', (data)=>{
+        if (data.success){
+          alertify.success('Arrivage annulé')
+        }else{
+          alertify.error(data.message)
+        }
+      })
+    }, ()=>console.log('>>'))
+  }
   function stockyear() {
     date=$('.datestockyear').val()
     if (date==""){
