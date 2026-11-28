@@ -3723,7 +3723,7 @@ def journalvente(request):
     # get total of product buyprice * qty for all items in the year
     totalbuyprice=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__buyprice') * F('qty')))['total'] or 0
     totalprvente=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__sellprice') * F('qty')))['total'] or 0
-    totalmarge=round(totalprvente - totalbuyprice, 2)
+    totalmarge=round(totalbuyprice - totalprvente, 2)
     
     ctx={
         'title':'Journal vente',
@@ -9230,7 +9230,7 @@ def filterjvdate(request):
         ctx['qty']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('qty')).get('qty__sum'), 2)
         ctx['totalbuyprice']=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__buyprice') * F('qty')))['total'] or 0
         ctx['totalprvente']=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__sellprice') * F('qty')))['total'] or 0
-        ctx['totalmarge']=round(totalprvente - totalbuyprice, 2)
+        ctx['totalmarge']=round(totalbuyprice - totalprvente, 2)
     return JsonResponse(ctx)
 
 def filterjvfcdate(request):
