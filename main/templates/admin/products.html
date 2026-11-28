@@ -45,7 +45,7 @@
   <div class="d-flex justify-content-between">
 
     <button class="btn p-0 bi bi-arrow-left" onclick="(expendproducts())"></button>
-    <button class="btn p-0" onclick="(annulerarrivage())">Anuller arrivage</button>
+    <button class="btn btn-danger" onclick="(annulerarrivage())">Anuller arrivage</button>
     <input style="width:25em;height: 1.7em;" type="text" name="" id="" placeholder="Recherche" class="searchinputlistproducts rounded">
 
 
@@ -236,7 +236,7 @@
           alertify.error(data.message)
         }
       })
-    }, ()=>console.log('>>'))
+    }, alertify.error("cancelled"))
   }
   function stockyear() {
     date=$('.datestockyear').val()
