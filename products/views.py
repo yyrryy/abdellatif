@@ -9224,7 +9224,7 @@ def filterjvdate(request):
     #     </tr>
     #     '''
     ctx={
-        'trs':render(request, 'loadjournalvente.html', {'items':products}).content.decode('utf-8'),
+        'trs':render(request, 'loadjournalvente.html', {'items':bons}).content.decode('utf-8'),
         # 'trs':trs
     }
     if bons:
