@@ -9234,7 +9234,7 @@ def filterjvdate(request):
         ctx['totalbuyprice']=totalbuyprice
         totalprvente=Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(total=Sum(F('product__sellprice') * F('qty')))['total'] or 0
         ctx['totalprvente']=totalprvente
-        ctx['totalmarge']=round(totalbuyprice - totalprvente, 2)
+        ctx['totalmarge']=round(totalprvente - totalbuyprice, 2)
     return JsonResponse(ctx)
 
 def filterjvfcdate(request):
