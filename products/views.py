@@ -9228,8 +9228,10 @@ def filterjvdate(request):
     if bons:
         ctx['total']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('total')).get('total__sum'), 2)
         ctx['qty']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('qty')).get('qty__sum'), 2)
-        ctx['totalbuyprice']=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__buyprice') * F('qty')))['total'] or 0
-        ctx['totalprvente']=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__sellprice') * F('qty')))['total'] or 0
+        totalbuyprice=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__buyprice') * F('qty')))['total'] or 0
+        ctx['totalbuyprice']=totalbuyprice
+        totalprvente=Livraisonitem.objects.filter(isfacture=False, date__year=thisyear).aggregate(total=Sum(F('product__sellprice') * F('qty')))['total'] or 0
+        ctx['totalprvente']=totalprvente
         ctx['totalmarge']=round(totalbuyprice - totalprvente, 2)
     return JsonResponse(ctx)
 
