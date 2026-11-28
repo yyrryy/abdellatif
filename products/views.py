@@ -5860,67 +5860,67 @@ def searchproductsforstock(request):
     print('>> facture',term, request.GET.get('facture') )
     if(term==''):
         products=Produit.objects.all()[:50]
-        trs=''
-        for i in products:
-            trs+=f'''
-        <tr ondblclick="createtab('addpdct{i.id}', 'Produit {i.ref}', '/products/viewoneproduct/{i.id}')"
-            style="background:{'#f3d6d694;' if not i.isactive else '' }"
-                data-product-id="{ i.id }" class="product-row">
-                  <td style="padding: 5px; font-weight: bold;" >
-                      {i.ref.upper()}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.name}
-                  </td>
+        # trs=''
+        # for i in products:
+        #     trs+=f'''
+        # <tr ondblclick="createtab('addpdct{i.id}', 'Produit {i.ref}', '/products/viewoneproduct/{i.id}')"
+        #     style="background:{'#f3d6d694;' if not i.isactive else '' }"
+        #         data-product-id="{ i.id }" class="product-row">
+        #           <td style="padding: 5px; font-weight: bold;" >
+        #               {i.ref.upper()}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;">
+        #               {i.name}
+        #           </td>
 
-                  <td style="padding: 5px; font-weight: bold;" class="text-center prachat">
-                      {i.buyprice if i.buyprice else 0}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold; font-size: 14px; color: var(--orange);" class="text-center">
-                      {i.sellprice}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-center">
-                      {i.remise}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-center">
-                      {i.prixnet}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-center text-danger stock">
-                      {i.stocktotal}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-center stockfacture" style="color: blue;">
-                    <span class="stockfacture invisible">{i.stockfacture}</span>
-                </td>
+        #           <td style="padding: 5px; font-weight: bold;" class="text-center prachat">
+        #               {i.buyprice if i.buyprice else 0}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold; font-size: 14px; color: var(--orange);" class="text-center">
+        #               {i.sellprice}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;" class="text-center">
+        #               {i.remise}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;" class="text-center">
+        #               {i.prixnet}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;" class="text-center text-danger stock">
+        #               {i.stocktotal}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;" class="text-center stockfacture" style="color: blue;">
+        #             <span class="stockfacture invisible">{i.stockfacture}</span>
+        #         </td>
 
-                  <td style="padding: 5px; font-weight: bold;">
-                    {i.diametre}
-                </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-success">
-                    {i.block}
-                </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[0] if i.getequivalent() else ''}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[1] if i.getequivalent() else ''}
+        #           <td style="padding: 5px; font-weight: bold;">
+        #             {i.diametre}
+        #         </td>
+        #           <td style="padding: 5px; font-weight: bold;" class="text-success">
+        #             {i.block}
+        #         </td>
+        #           <td style="padding: 5px; font-weight: bold;">
+        #               {i.getequivalent()[0] if i.getequivalent() else ''}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;">
+        #               {i.getequivalent()[1] if i.getequivalent() else ''}
 
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[2] if i.getequivalent() else ''}
+        #           </td>
+        #           <td style="padding: 5px; font-weight: bold;">
+        #               {i.getequivalent()[2] if i.getequivalent() else ''}
 
-                  </td>
+        #           </td>
 
-                    <td style="padding: 5px; font-weight: bold;">
-                        {i.mark}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;">
-                        {i.code}
-                    </td>
-                    <td style="padding: 5px; font-weight: bold;" class="text-danger"><span class="percentage invisible"> {round(i.getpercentage(), 2)}</span></td>
+        #             <td style="padding: 5px; font-weight: bold;">
+        #                 {i.mark}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;">
+        #                 {i.code}
+        #             </td>
+        #             <td style="padding: 5px; font-weight: bold;" class="text-danger"><span class="percentage invisible"> {round(i.getpercentage(), 2)}</span></td>
 
-              </tr>
-        '''
-        print('>> facturesection', facture)
+        #       </tr>
+        # '''
+        # print('>> facturesection', facture)
         return JsonResponse({
             'trs':render(request, 'product_search.html', {'products':products, 'facture':facture, 'loadmore':True, 'facturesection':facture}).content.decode('utf-8'),
             'stocktotal':Produit.objects.all().aggregate(Sum('stocktotal'))['stocktotal__sum']or 0,
@@ -5931,7 +5931,7 @@ def searchproductsforstock(request):
     # Remove non-alphanumeric characters and convert to lowercase
 
     if not '+' in term:
-        products=Produit.objects.filter(ref__istartswith=term).order_by('-stocktotal')
+        products=Produit.objects.filter(ref__istartswith=term)
 
         q_objects = Q()
         q_objects &= (
@@ -5947,7 +5947,7 @@ def searchproductsforstock(request):
             Q(diametre__icontains=term)
         )
         # check if term in product.ref or product.name
-        products=Produit.objects.filter(ref__istartswith=term).order_by('-stocktotal')
+        products=Produit.objects.filter(ref__istartswith=term)
 
         q_objects = Q()
         q_objects &= (
@@ -5963,7 +5963,7 @@ def searchproductsforstock(request):
             Q(diametre__icontains=term)
         )
             # adding other products that have equivalent
-        products=products | Produit.objects.filter(q_objects).order_by('-stocktotal')
+        products=products | Produit.objects.filter(q_objects)
     else:
         # Split the cleaned term into individual words separated by '*'
         search_terms = term.split('+')
@@ -5977,67 +5977,68 @@ def searchproductsforstock(request):
                 # term = ''.join(char for char in term if char.isalnum())
                 q_objects &= (Q(ref__icontains=term) | Q(coderef__icontains=term) | Q(name__icontains=term) | Q(category__name__icontains=term) |  Q(mark__name__icontains=term) |  Q(equivalent__icontains=term)  |  Q(refeq1__icontains=term) |  Q(refeq2__icontains=term)  |  Q(block__icontains=term) | Q(refeq3__icontains=term) | Q(refeq4__icontains=term) | Q(sellprice__icontains=term)  | Q(buyprice__icontains=term)  | Q(cars__icontains=term)  | Q(diametre__icontains=term))
         products=Produit.objects.filter(q_objects)[:50]
-    trs=''
-    for i in products:
-        trs+=f'''
-        <tr ondblclick="createtab('addpdct{i.id}', 'Produit {i.ref}', '/products/viewoneproduct/{i.id}')"
-              style="background:{'#f3d6d694;' if not i.isactive else '' }"
-              class="product-row" data-product-id="{ i.id }"
-              >
-                  <td style="padding: 5px; font-weight: bold;" >
-                      {i.ref.upper()}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.name}
-                  </td>
+    # trs=''
+    # for i in products:
+    #     trs+=f'''
+    #     <tr ondblclick="createtab('addpdct{i.id}', 'Produit {i.ref}', '/products/viewoneproduct/{i.id}')"
+    #           style="background:{'#f3d6d694;' if not i.isactive else '' }"
+    #           class="product-row" data-product-id="{ i.id }"
+    #           >
+    #               <td style="padding: 5px; font-weight: bold;" >
+    #                   {i.ref.upper()}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold;">
+    #                   {i.name}
+    #               </td>
 
-                  <td style="padding: 5px; font-weight: bold;" class="text-center prachat">
-                      {i.buyprice if i.buyprice else 0}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold; font-size: 14px; color: var(--orange);" class="text-center">
-                      {i.sellprice}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-center">
-                      {i.remise}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-center">
-                      {i.prixnet}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-center text-danger stock">
-                      {i.stocktotal}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-center stockfacture" style="color: blue;">
-                    <span class="stockfacture invisible">{i.stockfacture}</span>
-                  </td>
+    #               <td style="padding: 5px; font-weight: bold;" class="text-center prachat">
+    #                   {i.buyprice if i.buyprice else 0}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold; font-size: 14px; color: var(--orange);" class="text-center">
+    #                   {i.sellprice}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold;" class="text-center">
+    #                   {i.remise}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold;" class="text-center">
+    #                   {i.prixnet}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold;" class="text-center text-danger stock">
+    #                   {i.stocktotal}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold;" class="text-center stockfacture" style="color: blue;">
+    #                 <span class="stockfacture invisible">{i.stockfacture}</span>
+    #               </td>
 
-                  <td style="padding: 5px; font-weight: bold;">
-                    {i.diametre}
-                </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-success">
-                    {i.block}
-                </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                    {i.coderef}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[0] if i.getequivalent() else ''}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[1] if i.getequivalent() else ''}
+    #               <td style="padding: 5px; font-weight: bold;">
+    #                 {i.diametre}
+    #             </td>
+    #               <td style="padding: 5px; font-weight: bold;" class="text-success">
+    #                 {i.block}
+    #             </td>
+    #               <td style="padding: 5px; font-weight: bold;">
+    #                 {i.coderef}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold;">
+    #                   {i.getequivalent()[0] if i.getequivalent() else ''}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold;">
+    #                   {i.getequivalent()[1] if i.getequivalent() else ''}
 
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.getequivalent()[2] if i.getequivalent() else ''}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold;">
+    #                   {i.getequivalent()[2] if i.getequivalent() else ''}
 
-                  </td>
-                <td style="padding: 5px; font-weight: bold;">
-                      {i.mark}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;">
-                      {i.code}
-                  </td>
-                  <td style="padding: 5px; font-weight: bold;" class="text-danger"><span class="percentage invisible"> {round(i.getpercentage(), 2)}</span></td>
-        '''
+    #               </td>
+    #             <td style="padding: 5px; font-weight: bold;">
+    #                   {i.mark}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold;">
+    #                   {i.code}
+    #               </td>
+    #               <td style="padding: 5px; font-weight: bold;" class="text-danger"><span class="percentage invisible"> {round(i.getpercentage(), 2)}</span></td>
+    #     '''
+    
     return JsonResponse({
         'trs':render(request, 'product_search.html', {'products':products, 'facture':facture, 'loadmore':True, 'facturesection':facture}).content.decode('utf-8'),
         #'stocktotal':Produit.objects.filter(q_objects).aggregate(Sum('stocktotal'))['stocktotal__sum']or 0,
