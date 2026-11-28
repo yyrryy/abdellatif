@@ -9201,29 +9201,31 @@ def filterjvdate(request):
     startdate = datetime.strptime(startdate, '%Y-%m-%d')
     enddate = datetime.strptime(enddate, '%Y-%m-%d')
     bons=Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).order_by('-date')[:50]
-    trs=''
-    for i in bons:
-        trs+=f'''
-        <tr class="journalvente-row" startdate={startdate} enddate={enddate}>
-            <td>{i.date.strftime('%d/%m/%Y')}</td>
-            <td>{i.bon.bon_no}</td>
-            <td>{i.product.ref}</td>
-            <td>{i.product.name}</td>
-            <td class="prnetjv">{i.price}</td>
-            <td>{i.product.prixnet if i.product.prixnet else 0}</td>
-            <td style="color:blue">{i.product.coutmoyen if i.product.coutmoyen else 0}</td>
-            <td class="text-danger prachatjv">{i.product.buyprice if i.product.buyprice else 0}</td>
-            <td class="text-danger qtyjv">{i.qty}</td>
-            <td class="totaljv">{i.total}</td>
-            <td>{i.bon.client.name}</td>
-            <td>{i.bon.salseman.name}</td>
-            <td class="text-success margejv">
+    # trs=''
+    # for i in bons:
+    #     trs+=f'''
+    #     <tr class="journalvente-row" startdate={startdate} enddate={enddate}>
+    #         <td>{i.date.strftime('%d/%m/%Y')}</td>
+    #         <td>{i.bon.bon_no}</td>
+    #         <td>{i.product.ref}</td>
+    #         <td>{i.product.name}</td>
+    #         <td class="prnetjv">{i.price}</td>
+    #         <td>{i.product.prixnet if i.product.prixnet else 0}</td>
+    #         <td style="color:blue">{i.product.coutmoyen if i.product.coutmoyen else 0}</td>
+    #         <td class="text-danger prachatjv">{i.product.buyprice if i.product.buyprice else 0}</td>
+    #         <td class="text-danger qtyjv">{i.qty}</td>
+    #         <td class="totaljv">{i.total}</td>
+    #         <td>{i.bon.client.name}</td>
+    #         <td>{i.bon.client.name}</td>
+    #         <td>{i.bon.salseman.name}</td>
+    #         <td class="text-success margejv">
 
-            </td>
-        </tr>
-        '''
+    #         </td>
+    #     </tr>
+    #     '''
     ctx={
-        'trs':trs
+        'trs':render(request, 'loadjournalvente.html', {'items':products}).content.decode('utf-8'),
+        # 'trs':trs
     }
     if bons:
         ctx['total']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('total')).get('total__sum'), 2)
