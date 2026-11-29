@@ -4887,10 +4887,13 @@ def filterreglbldate(request):
     enddate = datetime.strptime(enddate, '%Y-%m-%d')
     bons=PaymentClientbl.objects.filter(date__range=[startdate, enddate])
     print(bons)
+    ctx = {
+        'bons':bons
+    }
+    if bons:
+        ctx['total'] = round(bons.aggregate(Sum('amount')).get('amount__sum'), 2)
     return JsonResponse({
-        'html':render(request, 'reglbllist.html', {'bons':bons}).content.decode('utf-8'),
-        'total':round(bons.aggregate(Sum('amount')).get('amount__sum'), 2),
-
+        'html':render(request, 'reglbllist.html', ctx).content.decode('utf-8'),
     })
 
 
@@ -9226,7 +9229,7 @@ def filterjvdate(request):
     }
     if bons:
         ctx['total']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('total')).get('total__sum'), 2)
-        ctx['qty']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('qty')).get('qty__sum'), 2)
+        ctx['totalqty']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('qty')).get('qty__sum'), 2)
         totalbuyprice=Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(total=Sum(F('product__buyprice') * F('qty')))['total'] or 0
         totalprvente=Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(total=Sum(F('product__sellprice') * F('qty')))['total'] or 0
         print('totalbuyprice', totalbuyprice, 'totalprvente', totalprvente)
