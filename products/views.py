@@ -4891,6 +4891,7 @@ def filterreglbldate(request):
         'bons':bons
     }
     if bons:
+        print("there are bons")
         ctx['total'] = round(bons.aggregate(Sum('amount')).get('amount__sum'), 2)
     return JsonResponse({
         'html':render(request, 'reglbllist.html', ctx).content.decode('utf-8'),
