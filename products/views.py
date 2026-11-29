@@ -4887,14 +4887,12 @@ def filterreglbldate(request):
     enddate = datetime.strptime(enddate, '%Y-%m-%d')
     bons=PaymentClientbl.objects.filter(date__range=[startdate, enddate])
     print(bons)
-    ctx = {
-        'bons':bons
-    }
+    total = 0
     if bons:
-        print("there are bons")
-        ctx['total'] = round(bons.aggregate(Sum('amount')).get('amount__sum'), 2)
+        total = round(bons.aggregate(Sum('amount')).get('amount__sum'), 2)
     return JsonResponse({
-        'html':render(request, 'reglbllist.html', ctx).content.decode('utf-8'),
+        'html':render(request, 'reglbllist.html', {'bons':bons}).content.decode('utf-8'),
+        'total':total
     })
 
 
