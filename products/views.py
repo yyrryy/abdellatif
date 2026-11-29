@@ -4885,7 +4885,7 @@ def filterreglbldate(request):
     enddate=request.GET.get('enddate')
     startdate = datetime.strptime(startdate, '%Y-%m-%d')
     enddate = datetime.strptime(enddate, '%Y-%m-%d')
-    bons=PaymentClientbl.objects.filter(date__range=[startdate, enddate])
+    bons=PaymentClientbl.objects.filter(date__range=[startdate, enddate]).order_by('-date')
     print(bons)
     total = 0
     if bons:
