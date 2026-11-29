@@ -434,7 +434,7 @@
         createtab('addpducts', 'Articles', '/products/stock')
     }else
       {$.get('/products/searchproductsforstock', {'term':filterValue.trim()}, (data)=>{
-
+              $('.listproductsholder').off('scroll', handleScroll);
               $(".productstable tbody").html('')
               $(".productstable tbody").html(data.trs)
               $('.totalstock').text(data.stocktotal)
