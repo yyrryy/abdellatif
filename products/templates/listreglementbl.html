@@ -894,7 +894,7 @@
 
 
     $('.filterreglbldate').on('click', function(){
-
+        $('.listaddreglblholder').off('scroll', handleScrollinregl);
         let parentdiv= $(this).parent().parent().parent()
         startdate=parentdiv.find('.startdate').val()
         enddate=parentdiv.find('.enddate').val()
@@ -906,7 +906,6 @@
             $('.reglbltable tbody').html('')
             $('.reglbltable tbody').html(data.html)
             $('.totalreglbl').text(data.total)
-            $('.listaddreglblholder').off('scroll', handleScrollinregl);
         }).fail(()=>{
             alertify.error('No result')
         })
