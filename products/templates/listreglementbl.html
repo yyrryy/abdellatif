@@ -906,6 +906,7 @@
             $('.reglbltable tbody').html('')
             $('.reglbltable tbody').html(data.html)
             $('.totalreglbl').text(data.total)
+            $('.reglbltableholder').off('scroll', handleScrollreglblcl);
         }).fail(()=>{
             alertify.error('No result')
         })
