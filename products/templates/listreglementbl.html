@@ -903,8 +903,9 @@
         return
         }
         $.get('/products/filterreglbldate', {startdate:startdate, enddate:enddate},(data)=>{
+        parentdiv.find('tbody').html('')
         parentdiv.find('tbody').html(data.html)
-        parentdiv.find('.totalreglbl').text(data.total)
+        $('.totalreglbl').text(data.total)
         }).fail(()=>{
             alertify.error('No result')
         })
