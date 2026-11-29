@@ -3739,33 +3739,34 @@ def yeardatajournalv(request):
     year=request.GET.get('year')
     print(year)
     items=Livraisonitem.objects.filter(isfacture=False, date__year=year, isinventaire=False).order_by('-date')[:50]
-    trs=''
-    totalmarge=0
-    for i in items:
-        try:
-            marge_value = round((i.product.prixnet - (i.product.coutmoyen if i.product.coutmoyen else 0)) * i.qty, 2)
-        except:
-            marge_value = 0
-        totalmarge+=marge_value
-        trs+=f'''
-        <tr class="journalvente-row" year="{year}">
-            <td>{i.date.strftime('%d/%m/%Y') if i.date else ''}</td>
-            <td>{i.bon.bon_no}</td>
-            <td>{i.product.ref}</td>
-            <td>{i.product.name}</td>
-            <td>{i.price}</td>
-            <td class="prnetjv">{i.product.prixnet if i.product.prixnet else 0}</td>
-            <td style="color:blue" class="coutmoyenjv">{i.product.coutmoyen if i.product.coutmoyen else 0}</td>
-            <td class="text-danger">{i.product.buyprice if i.product.buyprice else 0}</td>
-            <td class="text-danger qtyjv">{i.qty}</td>
-            <td class="totaljv">{i.total}</td>
-            <td>{i.bon.client.name}</td>
-            <td>{i.bon.salseman.name}</td>
-            <td class="text-success margejv">
-                {marge_value}
-            </td>
-        </tr>
-        '''
+
+    # trs=''
+    # totalmarge=0
+    # for i in items:
+    #     try:
+    #         marge_value = round((i.product.prixnet - (i.product.coutmoyen if i.product.coutmoyen else 0)) * i.qty, 2)
+    #     except:
+    #         marge_value = 0
+    #     totalmarge+=marge_value
+    #     trs+=f'''
+    #     <tr class="journalvente-row" year="{year}">
+    #         <td>{i.date.strftime('%d/%m/%Y') if i.date else ''}</td>
+    #         <td>{i.bon.bon_no}</td>
+    #         <td>{i.product.ref}</td>
+    #         <td>{i.product.name}</td>
+    #         <td>{i.price}</td>
+    #         <td class="prnetjv">{i.product.prixnet if i.product.prixnet else 0}</td>
+    #         <td style="color:blue" class="coutmoyenjv">{i.product.coutmoyen if i.product.coutmoyen else 0}</td>
+    #         <td class="text-danger">{i.product.buyprice if i.product.buyprice else 0}</td>
+    #         <td class="text-danger qtyjv">{i.qty}</td>
+    #         <td class="totaljv">{i.total}</td>
+    #         <td>{i.bon.client.name}</td>
+    #         <td>{i.bon.salseman.name}</td>
+    #         <td class="text-success margejv">
+    #             {marge_value}
+    #         </td>
+    #     </tr>
+    #     '''
 
     return JsonResponse({
         'trs':trs,
@@ -9227,10 +9228,11 @@ def filterjvdate(request):
         ctx['total']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('total')).get('total__sum'), 2)
         ctx['qty']=round(Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(Sum('qty')).get('qty__sum'), 2)
         totalbuyprice=Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(total=Sum(F('product__buyprice') * F('qty')))['total'] or 0
-        ctx['totalbuyprice']=totalbuyprice
         totalprvente=Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(total=Sum(F('product__sellprice') * F('qty')))['total'] or 0
+        print('totalbuyprice', totalbuyprice, 'totalprvente', totalprvente)
+        ctx['totalbuyprice']=totalbuyprice
         ctx['totalprvente']=totalprvente
-        ctx['totalmarge']=round(totalbuyprice - totalprvente, 2)
+        ctx['totalmarge']=round(totalprvente -totalbuyprice, 2)
     return JsonResponse(ctx)
 
 def filterjvfcdate(request):
