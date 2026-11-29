@@ -5965,7 +5965,6 @@ def searchproductsforstock(request):
         q_objects = Q()
         for term in search_terms:
             if term:
-
                 # term = ''.join(char for char in term if char.isalnum())
                 q_objects &= (Q(ref__icontains=term) | Q(coderef__icontains=term) | Q(name__icontains=term) | Q(category__name__icontains=term) |  Q(mark__name__icontains=term) |  Q(equivalent__icontains=term)  |  Q(refeq1__icontains=term) |  Q(refeq2__icontains=term)  |  Q(block__icontains=term) | Q(refeq3__icontains=term) | Q(refeq4__icontains=term) | Q(sellprice__icontains=term)  | Q(buyprice__icontains=term)  | Q(cars__icontains=term)  | Q(diametre__icontains=term))
         products=Produit.objects.filter(q_objects)[:50]
@@ -6416,10 +6415,8 @@ def loadstock(request):
         })
     else:
         print('>>>>>>>>>>>>', term=='0')
-
         search_terms = term.split('+')
         print(search_terms)
-
         # Create a list of Q objects for each search term and combine them with &
         q_objects = Q()
         for term in search_terms:
@@ -6486,7 +6483,6 @@ def loadstock(request):
         #             <td style="padding: 5px; font-weight: bold;" class="text-danger"><span class="percentage invisible"> {round(i.getpercentage(), 2)}</span></td>
         #         </tr>
         #     '''
-        
         return JsonResponse({
             'trs':render(request, 'product_search.html', {'products':products, 'facture':facture, 'loadmore':True}).content.decode('utf-8'),
             'has_more': len(products) == per_page
@@ -9234,7 +9230,7 @@ def filterjvdate(request):
         ctx['totalbuyprice']=totalbuyprice
         totalprvente=Livraisonitem.objects.filter(isfacture=False, date__range=[startdate, enddate]).aggregate(total=Sum(F('product__sellprice') * F('qty')))['total'] or 0
         ctx['totalprvente']=totalprvente
-        ctx['totalmarge']=round(totalprvente - totalbuyprice, 2)
+        ctx['totalmarge']=round(totalbuyprice - totalprvente, 2)
     return JsonResponse(ctx)
 
 def filterjvfcdate(request):
