@@ -10119,6 +10119,21 @@ def allowmultiplepc(request):
         'error':'No server'
     })
 
+def allowmultiplepcrep(request):
+    repid=request.GET.get('repid')
+    serverip= Setting.objects.only('serverip').first()
+    serverip=serverip.serverip if serverip else None
+    if serverip:
+        print('>>>', serverip)
+        res=req.get(f'http://{serverip}/products/allowmultiplepcrep', {
+            'repid':repid,
+        })
+        return res
+    return JsonResponse({
+        'success':False,
+        'error':'No server'
+    })
+
 def filterepbons(request):
     repid=request.GET.get('repid')
     startdate=request.GET.get('startdate')

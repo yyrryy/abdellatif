@@ -55,6 +55,7 @@
                     </td>
                 </tr>
                 <tr>
+                    <button class="btn btn-success" onclick="allowmultiplepcrep('{{rep.id}}')">Ajouter pc</button>
                 </tr>
                 <tr>
                 </tr>
@@ -519,6 +520,12 @@
         </div>
     </div>
 <script>
+    function allowmultiplepcrep(repid){
+        $.get('/products/allowmultiplepcrep', {'repid':repid}, (data)=>{
+            console.log(data)
+            //updatetab('client{{client.id}}', '/products/client/{{client.id}}')
+        })
+    }
     function getrepresults(event){
 
         let parent=$(event.target).parent().parent().parent().parent()
